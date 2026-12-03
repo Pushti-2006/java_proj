@@ -92,4 +92,3 @@ Databases, uploads, drafts and logs live in `data/` and are excluded from Git. T
 
 To reuse a previous database, stop the previous server and place `campus_lost_found.db` in the Java data directory. Copy `uploads/` alongside it and `java-data/drafts/` if needed. Java adds tables/missing legacy columns without replacing users or reports. Imported bcrypt passwords remain usable; sign in again to obtain a Java session instead of the old Python JWT.
 
-Based on [Simar32700/ML--Lost-and-Found](https://github.com/Simar32700/ML--Lost-and-Found), baseline `d928b8d3617aa4df45fa4790f324c62588804752`. The current code replaces its Python backend with Java.
