@@ -1,0 +1,33 @@
+THAPAR DATASET AND MODEL UPDATE
+
+Location source: https://loc8tiet.netlify.app/
+42 source names are recorded in thapar_locations.json.
+All populated location cells in raw and cleaned datasets use that catalog.
+Location references inside synthetic descriptions were migrated consistently.
+Pair IDs, report IDs, labels, row order, duplicate groups and other fields are preserved.
+Raw rows: 10,000. Cleaned unique pairs: 9,204.
+Original dataset and model backup: dataset_before_thapar_locations.
+
+MATCHING
+Hostel aliases are canonicalized (Hostel A -> Agira Hall).
+Different recognized halls/blocks are different locations; shared Hall/Block words do not boost their location score.
+No GPS or walking-distance comparison was added. Forms and live report data are unchanged.
+
+RETRAINING
+Selected model: logistic_C0.1
+Scoring: model_only
+Threshold: 46
+Training accuracy: 89.06%
+Validation accuracy: 87.76%
+Test accuracy: 88.78%
+Test precision: 78.97%
+Test recall: 97.81%
+Test F1: 87.39%
+Threshold uses five-fold out-of-fold training predictions; validation/test are checks.
+Dataset settings were revised: these results are not a new independent campus benchmark.
+
+REPRODUCE
+python cleaning_data.py
+python prepare_and_train_matching.py
+python -m unittest test_cleaning_data.py test_matching_pipeline.py
+Restart the application to load the latest model.

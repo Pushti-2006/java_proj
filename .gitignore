@@ -1,0 +1,23 @@
+# Local runtime state and secrets
+/data/
+/tools/
+/.tools/
+/target/
+*.db
+*.db-*
+*.sqlite*
+uploads/
+*.ser
+*.log
+*.lck
+.env
+.env.*
+!.env.example
+*.key
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+
+__pycache__/
+*.py[cod]

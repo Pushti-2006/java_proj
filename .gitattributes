@@ -1,0 +1,23 @@
+* text=auto
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+# Source CSV bytes are hashed in model provenance; preserve them on every OS.
+*.csv -text
+*.joblib binary
+*.jpg binary
+*.png binary
+
+*.pdf binary
+*.jar binary
+
+mvnw text eol=lf
+*.sh text eol=lf
+*.java text eol=lf
+*.sql text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf

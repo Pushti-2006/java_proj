@@ -1,0 +1,80 @@
+[
+  {
+    "id": "item-lost-001",
+    "type": "LOST",
+    "title": "Space Gray MacBook Pro 14 inch M2",
+    "category": "Electronics",
+    "description": "Left my 14-inch Space Gray MacBook Pro with a black protective sleeve and a sticker on the lid.",
+    "location": "Central Library 2nd Floor Study Desks",
+    "item_date": "2026-09-10",
+    "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-alex-002",
+    "created_at": "NOW"
+  },
+  {
+    "id": "item-found-001",
+    "type": "FOUND",
+    "title": "Apple MacBook Pro 14 inch Space Gray",
+    "category": "Electronics",
+    "description": "Found a Space Gray 14-inch MacBook Pro inside a black protective sleeve left on desk #18.",
+    "location": "Central Library 2nd Floor",
+    "item_date": "2026-09-10",
+    "image_url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-priya-003",
+    "created_at": "NOW"
+  },
+  {
+    "id": "item-lost-002",
+    "type": "LOST",
+    "title": "Cobalt Blue Hydro Flask 32oz Bottle",
+    "category": "Accessories",
+    "description": "Cobalt blue insulated Hydro Flask water bottle with campus stickers and a silver carabiner.",
+    "location": "Campus Recreation Center Gym Bleachers",
+    "item_date": "2026-09-11",
+    "image_url": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-marcus-004",
+    "created_at": "NOW"
+  },
+  {
+    "id": "item-found-002",
+    "type": "FOUND",
+    "title": "Blue Hydro Flask Water Bottle Insulated",
+    "category": "Accessories",
+    "description": "Found a blue Hydro Flask 32oz bottle with stickers near the indoor basketball court bleachers.",
+    "location": "Campus Recreation Center Gym",
+    "item_date": "2026-09-11",
+    "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-priya-003",
+    "created_at": "NOW"
+  },
+  {
+    "id": "item-lost-003",
+    "type": "LOST",
+    "title": "Brown Leather Bi-fold Wallet with College ID",
+    "category": "ID Cards",
+    "description": "Brown leather Tommy Hilfiger wallet containing college student ID for Alex Chen and debit cards.",
+    "location": "Dining Commons Dining Hall B",
+    "item_date": "2026-09-09",
+    "image_url": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-alex-002",
+    "created_at": "NOW"
+  },
+  {
+    "id": "item-found-003",
+    "type": "FOUND",
+    "title": "Sony WH-1000XM4 Noise Canceling Headphones",
+    "category": "Electronics",
+    "description": "Black over-ear Sony noise-canceling headphones inside their gray zippered travel case.",
+    "location": "Campus Quad Lawn Bench",
+    "item_date": "2026-09-11",
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+    "status": "OPEN",
+    "reporter_id": "user-marcus-004",
+    "created_at": "NOW"
+  }
+]

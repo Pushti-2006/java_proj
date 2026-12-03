@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "seed": 20261128,
+  "rows": 10000,
+  "columns": 32,
+  "unique_base_pairs": 9500,
+  "exact_duplicate_rows_added": 300,
+  "conflicting_duplicate_rows_added": 200,
+  "injected_issue_events": {
+    "missing_value": 9246,
+    "wrong_numeric_type": 741,
+    "inconsistent_category": 622,
+    "whitespace_case": 670,
+    "wrong_text_type": 697,
+    "typo": 684,
+    "numeric_outlier": 635,
+    "invalid_report_type": 678,
+    "invalid_date": 663,
+    "mixed_date_format": 662,
+    "invalid_url": 728,
+    "label_format": 321,
+    "invalid_quantity": 700,
+    "invalid_category": 621,
+    "invalid_or_missing_label": 98,
+    "exact_duplicate": 300,
+    "conflicting_duplicate_label": 200
+  },
+  "truth_label_counts_including_duplicates": {
+    "1": 3981,
+    "0": 6019
+  },
+  "thapar_location_update": {
+    "source_url": "https://loc8tiet.netlify.app/",
+    "location_count": 42,
+    "catalog_sha256": "162452721b6eaa880edd5f384a6a47bca5d092f9fdb2a399eb5a0da67aad00fd",
+    "locations_are_synthetic_settings": true
+  },
+  "generation_event_counts_note": "Original injection-event counts precede location migration; see thapar_location_update_report.json for changes."
+}

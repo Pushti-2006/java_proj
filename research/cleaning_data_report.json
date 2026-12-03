@@ -1,0 +1,91 @@
+{
+  "input": "lost_found_synthetic_raw_10000.csv",
+  "source_sha256": "6d8481806a82e410ebe701a30a9542506e32ad53bacbb1e206e65e78a85c3508",
+  "as_of": "2026-11-28",
+  "input_rows": 10000,
+  "cleaned_unique_pairs": 9204,
+  "quarantined_rows": 509,
+  "duplicates_removed": 287,
+  "changed_cells_and_duplicate_events": 31609,
+  "core_fields_complete_pairs": 6449,
+  "label_counts": {
+    "1": 3663,
+    "0": 5541
+  },
+  "quarantine_reasons": {
+    "invalid_or_conflicting_label": 509
+  },
+  "issue_counts": {
+    "category_standardized_or_invalid": 18389,
+    "text_standardized_or_invalid": 7483,
+    "date_standardized_or_invalid": 1623,
+    "numeric_parsed_or_invalid": 2167,
+    "type_restored_from_pair_side": 655,
+    "invalid_image_reference": 695,
+    "duplicate_removed": 287,
+    "label_normalized": 310
+  },
+  "missing_values_after_cleaning": {
+    "pair_id": 0,
+    "lost_report_id": 0,
+    "lost_type": 0,
+    "lost_title": 0,
+    "lost_category": 312,
+    "lost_description": 230,
+    "lost_location": 534,
+    "lost_item_date": 510,
+    "lost_image_url": 9204,
+    "lost_brand": 814,
+    "lost_model": 860,
+    "lost_color": 235,
+    "lost_material": 830,
+    "lost_identifying_marks": 849,
+    "lost_estimated_value_inr": 727,
+    "lost_quantity": 319,
+    "found_report_id": 0,
+    "found_type": 0,
+    "found_title": 0,
+    "found_category": 290,
+    "found_description": 213,
+    "found_location": 584,
+    "found_item_date": 534,
+    "found_image_url": 9204,
+    "found_brand": 819,
+    "found_model": 853,
+    "found_color": 239,
+    "found_material": 812,
+    "found_identifying_marks": 851,
+    "found_estimated_value_inr": 694,
+    "found_quantity": 357,
+    "is_match": 0,
+    "lost_extracted_brand": 2882,
+    "lost_extracted_model": 2954,
+    "lost_extracted_color": 2881,
+    "lost_extracted_material": 2966,
+    "lost_extracted_identifying_marks": 2918,
+    "found_extracted_brand": 2934,
+    "found_extracted_model": 2863,
+    "found_extracted_color": 2944,
+    "found_extracted_material": 2912,
+    "found_extracted_identifying_marks": 2996,
+    "core_fields_complete": 0
+  },
+  "policies": {
+    "missing": "empty cells retained; no invented labels, descriptions or attributes",
+    "date_order": "day-first for non-ISO numeric formats; invalid/future dates become missing",
+    "numeric_limits": {
+      "estimated_value_inr": [
+        0,
+        1000000
+      ],
+      "quantity": [
+        1,
+        100
+      ]
+    },
+    "outlier_policy": "broad documented plausibility limits; no statistical trimming of legitimate expensive items",
+    "source_attributes": "retained as reference only; use description-extracted attributes for model inputs",
+    "text": "preserve meaningful wording, spelling, case and punctuation; NLP normalizes separately",
+    "model": "no splitting, fitting, retraining or threshold changes performed"
+  }
+}

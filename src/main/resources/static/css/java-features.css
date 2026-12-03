@@ -1,0 +1,20 @@
+/* Scoped additions only: the original website's colours, typography and pages remain. */
+.java-report-tools,.java-draft-tools{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+.java-draft-tools{border-top:1px solid var(--border-glass);padding-top:1rem}
+.java-draft-tools small{width:100%;font-size:.8rem}
+.java-search-form{display:grid;grid-template-columns:1.3fr 1fr 1fr auto auto;gap:.65rem;align-items:center;margin-top:1rem}
+.java-search-hint{font-size:.78rem;color:var(--text-muted);margin:.6rem 0 1.25rem;overflow-wrap:anywhere}
+.java-feature-dialog{max-width:850px;max-height:88vh;overflow-y:auto}
+.java-modal-title{margin:0 2rem 1rem 0;font-size:1.5rem}
+.java-feature-dialog p{margin:.7rem 0;line-height:1.7}
+.java-feature-dialog h3{margin:1rem 0 .6rem}
+.java-feature-dialog h4{margin:1.2rem 0 .5rem}
+.java-feature-dialog ol{padding-left:1.4rem;margin:1rem 0}
+.java-feature-dialog li{margin:.6rem 0;color:var(--text-secondary)}
+.java-muted{color:var(--text-secondary);font-size:.9rem}
+.java-concept-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
+.java-source{padding:1.2rem;background:var(--bg-primary);border:1px solid var(--border-glass);border-radius:var(--radius-sm);overflow:auto;max-height:400px;font:13px/1.7 Consolas,monospace;color:var(--text-primary);white-space:pre}
+.java-activity-row,.java-comparison{padding:1rem;border:1px solid var(--border-glass);border-radius:var(--radius-sm);margin:.8rem 0;background:var(--bg-glass-subtle)}
+.java-activity-row strong{text-transform:capitalize}.java-activity-row small{color:var(--text-muted)}
+.chat-header-actions{flex-wrap:wrap}
+@media(max-width:900px){.java-search-form{grid-template-columns:1fr 1fr}.java-search-form input:first-child{grid-column:1/-1}.java-search-form input[name=location]{grid-column:1/-1}.java-report-tools{margin-top:.5rem}.java-feature-dialog{padding:1.5rem}.nav-actions #java-guide-open{font-size:.75rem;padding:.4rem .6rem}}

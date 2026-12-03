@@ -1,0 +1,109 @@
+HOW THE UPDATED MATCHING WORKS
+
+Forms are unchanged. Both project folders have the updated matching module.
+
+1. A report's original form fields (title, description, category, location,
+   item date, optional image reference) remain in the existing items table.
+2. Dictionary/regex NLP reads the DESCRIPTION and recognizes known brands,
+   models, colours, materials and identifying marks. It does not invent absent
+   information. Unknown or ambiguous single-value fields remain empty. This
+   extractor is local, deterministic, and not an LLM or trained entity model.
+3. For each candidate pair, matching compares these extracted details. Each
+   attribute has a similarity score and a both-known indicator. Missing on both
+   sides is not evidence of agreement. Full title/description/location TF-IDF,
+   word overlap, date proximity, and category comparison are retained.
+4. The original 18 features plus 32 additional comparison features go into the
+   selected classifier. New features include title-and-description extraction,
+   explicit known contradictions, physical item subtype, numeric tokens,
+   character trigrams, and indicators for missing inputs. All come from forms.
+   compare_matching_models.py compares direct model scores against the original
+   65/35 hybrid score and stores the chosen score_mode in the model artifact.
+   This is a matching score, not a calibrated probability of ownership.
+   Explicit absence of marks is recognized rather than treated as missing, and
+   unambiguous single-deletion variants of known long words can be recognized.
+5. The automatic-match threshold is selected using five-fold out-of-fold
+   training accuracy (validation is a check, not a second cutoff search) and stored in
+   matching_model.joblib. It replaces the old hardcoded threshold for matching.
+   High-scoring pairs follow the existing automatic chat-opening behaviour.
+6. Extracted details and feature evidence for saved matches are stored in the
+   existing matches.breakdown JSON. The original description remains in
+   items.description. Unmatched comparisons are not separately persisted.
+   Images are not analysed; there is no OCR in this pipeline.
+
+THAPAR LOCATIONS
+The dataset uses only populated names from the 42-location catalog at
+https://loc8tiet.netlify.app/, saved in thapar_locations.json. Original data and
+model are backed up in dataset_before_thapar_locations. Synthetic locations in
+descriptions are migrated consistently with location fields; labels stay fixed.
+Known aliases (e.g. Hostel A -> Agira Hall) are canonicalized by the cleaner and
+matching code. Two different recognized campus locations get location similarity
+0, while the same canonical location gets 1. Shared generic words such as Hall
+or Block do not make distinct recognized buildings match. Unknown free-text
+locations retain the existing text comparison fallback in the application.
+The dataset cleaner retains only recognized campus locations or missing values.
+This is name-based comparison, not GPS distance. Report forms are unchanged.
+
+TRAINING
+Run from this folder:
+python cleaning_data.py
+python prepare_and_train_matching.py
+
+cleaning_data.py preserves the 10,000-row raw CSV. It normalizes null markers,
+whitespace, dates, labels and categories; invalid optional dates/URLs become
+missing. It maps item subtypes onto the actual form's six categories.
+Conflicting or invalid labels are quarantined, not guessed or repaired from
+the generation audit. Consistent duplicate pair IDs are collapsed.
+The trainer reads lost_found_cleaned.csv directly; it no longer cleans the raw
+CSV again. It records the source SHA-256 in the report and both model artifacts.
+Incomplete but valid labelled pairs remain usable with missing-value handling.
+Quality flags and original generated attribute columns never enter the model.
+
+Only existing form fields enter the extraction pipeline. Generated oracle
+brand/model/colour/material/mark columns are explicitly ignored. Extracted
+columns are rebuilt from description text, exactly as for live matching.
+Quantity and estimated value are not used: the forms do not collect them.
+
+Outputs:
+lost_found_cleaned.csv: latest cleaned pairs and NLP-extracted fields.
+cleaning_data_quarantine.csv: rejected rows and the reason.
+cleaning_data_issues.csv and cleaning_data_report.json: cleaning audit.
+lost_found_training_features.csv: 50 comparison features, label, pair ID, split.
+model_comparison.csv: cross-validation results for every candidate and score mode.
+matching_test_errors.csv: final test errors for inspection, not model selection.
+matching_training_report.json: split counts, selected threshold and evaluation.
+matching_model.joblib: trained artifact in each application folder.
+
+Training/validation/test use 70/15/15 splits of deduplicated pairs with seed 42.
+No pair ID crosses splits. The synthetic generator gives different base pairs
+distinct physical identities. If real reports are added, split by connected
+physical-item/report groups too. Labels and identifiers never become features.
+The first five-fold stratified group CV benchmark compared 12 configurations:
+a majority baseline, three regularized Logistic Regression configurations,
+two Gradient Boosting, two Histogram Gradient Boosting, two Random Forest,
+one Extra Trees, and one RBF SVM. Each also tested the hybrid scoring variant.
+The follow-up round compared the leading linear/boosting candidates plus a
+soft-voting linear/histogram-boosting ensemble, with the improved extraction.
+Model selection screens training-to-CV accuracy gaps over five percentage points
+and CV recall below 0.60, then prefers a simpler candidate within one standard
+error of the best eligible CV accuracy. These checks reduce selection risk;
+they cannot prove the absence of overfitting or underfitting.
+Out-of-fold predictions choose the threshold. Validation and test are checks,
+not model fitting or threshold selection. The deterministic split is preserved
+between retraining runs, so repeated results are not independent experiments.
+Original generated item-attribute columns, quality flags and generation audit
+remain excluded. Extra synthetic data is not added merely to raise the score.
+
+Restart the application after training to load the new model. A running process
+caches the model; training does not hot-reload it. The model artifact must travel
+with the matching code and needs a compatible scikit-learn version (training
+environment: 1.4.2). Only load locally generated trusted joblib artifacts.
+
+CHECKS
+python -m unittest test_matching_pipeline.py
+
+LIMITS
+This is synthetic-data evaluation, not measured campus accuracy. Dictionary
+coverage is finite; unfamiliar brands, spelling mistakes, negation beyond basic
+patterns and complex descriptions may be missed. Full-description similarity
+helps retain unextracted details. Reports can be indistinguishable even when
+they describe different physical items; ownership still needs verification.

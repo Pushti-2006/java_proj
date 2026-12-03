@@ -1,0 +1,4 @@
+-r Campus-Lost-and-Found/requirements.txt
+scikit-learn==1.4.2
+joblib>=1.2
+requests>=2.31
